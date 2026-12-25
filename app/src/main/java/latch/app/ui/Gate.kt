@@ -48,7 +48,7 @@ fun Gate(fresh: Boolean = false, content: @Composable (Vault) -> Unit) {
 
 @Composable
 private fun Centered(content: @Composable ColumnScope.() -> Unit) = Column(
-    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).safeDrawingPadding().imePadding().padding(24.dp),
+    Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
     Arrangement.spacedBy(12.dp, Alignment.CenterVertically), Alignment.CenterHorizontally,
 ) {
     Image(painterResource(R.drawable.ic_mark), null, Modifier.size(84.dp).clip(RoundedCornerShape(22.dp)).background(colorResource(R.color.pine)))

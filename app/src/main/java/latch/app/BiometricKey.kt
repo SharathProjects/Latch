@@ -69,7 +69,7 @@ class BiometricKey(private val activity: Activity) {
         prompt.authenticate(BiometricPrompt.CryptoObject(cipher), CancellationSignal(), activity.mainExecutor,
             object : BiometricPrompt.AuthenticationCallback() {
                 override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
-                    try { ok(result.cryptoObject!!.cipher) } catch (e: GeneralSecurityException) { failed("That didn't work. Use your master password.") }
+                    try { ok(result.cryptoObject!!.cipher!!) } catch (e: GeneralSecurityException) { failed("That didn't work. Use your master password.") }
                 }
                 override fun onAuthenticationError(code: Int, message: CharSequence) {
                     val quiet = code == BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED || code == BiometricPrompt.BIOMETRIC_ERROR_CANCELED
