@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <!-- Only the leak check uses the internet, and it is off until turned on. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <queries>
+        <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent>
+    </queries>
+
+    <application
+        android:name=".LatchApp"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@style/Latch"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/no_backup"
+        android:usesCleartextTraffic="false"
+        android:supportsRtl="true"
+        tools:targetApi="34">
+
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density|fontScale|locale|layoutDirection">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity>
+        <activity android:name=".ScanActivity" android:exported="false" android:theme="@style/Latch" />
+        <activity android:name=".autofill.FillActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" />
+        <activity android:name=".autofill.SaveActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" />
+        <activity android:name=".passkey.PasskeyActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" />
+
+        <service android:name=".autofill.FillService" android:exported="true" android:permission="android.permission.BIND_AUTOFILL_SERVICE">
+            <intent-filter><action android:name="android.service.autofill.AutofillService" /></intent-filter>
+            <meta-data android:name="android.autofill" android:resource="@xml/autofill" />
+        </service>
+        <service android:name=".passkey.ProviderService" android:exported="true" android:enabled="@bool/passkeys"
+            android:permission="android.permission.BIND_CREDENTIAL_PROVIDER_SERVICE" android:icon="@mipmap/ic_launcher" android:label="@string/app_name">
+            <intent-filter><action android:name="android.service.credentials.CredentialProviderService" /></intent-filter>
+            <meta-data android:name="android.credentials.provider" android:resource="@xml/provider" />
+        </service>
+        <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.files"
+            android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/shared" />
+        </provider>
+    </application>
+</manifest>

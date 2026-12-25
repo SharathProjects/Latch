@@ -1,0 +1,5 @@
+<resources>
+    <color name="ground">#F3F5F0</color>
+    <color name="pine">#17503F</color>
+    <style name="Latch" parent="android:Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/ground</item></style>
+</resources>
